@@ -65,6 +65,12 @@ def forked_main_run_test_args(request: pytest.FixtureRequest) -> NexusDefaultArg
     return NexusDefaultArguments(sas_uri=payload_url, request_id=request_id)
 
 
+@pytest.fixture(scope="module", params=payloads(is_forked=False))
+def forked_main_run_await_test_args(request: pytest.FixtureRequest) -> NexusDefaultArguments:
+    payload_url, request_id = request.param
+    return NexusDefaultArguments(sas_uri=payload_url, request_id=request_id)
+
+
 @pytest.fixture(scope="module", params=payloads(is_forked=True))
 def forked_fork_run_test_args(request: pytest.FixtureRequest) -> NexusDefaultArguments:
     payload_url, request_id = request.param
