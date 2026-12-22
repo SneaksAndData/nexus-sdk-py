@@ -190,7 +190,7 @@ async def test_sdk_run_forked_main_run_async_spawn(
 
 @pytest.mark.asyncio(loop_scope="package")
 async def test_sdk_run_forked_main_run_await_execution(
-    forked_main_run_test_args: NexusDefaultArguments,
+    forked_main_run_await_test_args: NexusDefaultArguments,
     scheduler: NexusSchedulerClient,
     cql_session: Session,
     monkeypatch: pytest.MonkeyPatch,
@@ -200,14 +200,14 @@ async def test_sdk_run_forked_main_run_await_execution(
     algorithm = get_alg_name()
     # create initial fake record
     cql_session.execute(
-        f"INSERT INTO nexus.checkpoints (algorithm, id, lifecycle_stage, payload_uri, applied_configuration, configuration_overrides, parent) VALUES ('{algorithm}', '{forked_main_run_test_args.request_id}', 'RUNNING', '{forked_main_run_test_args.sas_uri}', '{RUNTIME_CONFIG_STUB}', '{{}}', '{{}}')"
+        f"INSERT INTO nexus.checkpoints (algorithm, id, lifecycle_stage, payload_uri, applied_configuration, configuration_overrides, parent) VALUES ('{algorithm}', '{forked_main_run_await_test_args.request_id}', 'RUNNING', '{forked_main_run_await_test_args.sas_uri}', '{RUNTIME_CONFIG_STUB}', '{{}}', '{{}}')"
     )
     sys.argv = [
         "",
         "--sas-uri",
-        forked_main_run_test_args.sas_uri,
+        forked_main_run_await_test_args.sas_uri,
         "--request-id",
-        forked_main_run_test_args.request_id,
+        forked_main_run_await_test_args.request_id,
     ]
     await sample_algorithm_main()
     await asyncio.sleep(1)
@@ -215,7 +215,7 @@ async def test_sdk_run_forked_main_run_await_execution(
     parent_filter = "b64__" + b64encode(
         json.dumps(
             {
-                "requestId": forked_main_run_test_args.request_id,
+                "requestId": forked_main_run_await_test_args.request_id,
                 "algorithmName": algorithm,
             },
             separators=(",", ":"),
@@ -231,7 +231,7 @@ async def test_sdk_run_forked_main_run_await_execution(
     assert len(child_rows) == 5
 
     result = json.loads(
-        requests.get(scheduler.get_run_result(forked_main_run_test_args.request_id, algorithm).result_uri).text
+        requests.get(scheduler.get_run_result(forked_main_run_await_test_args.request_id, algorithm).result_uri).text
     )
     assert len(result["remote_algorithm_request_ids"]) == 5
     for remote_request_id in result["remote_algorithm_request_ids"]:

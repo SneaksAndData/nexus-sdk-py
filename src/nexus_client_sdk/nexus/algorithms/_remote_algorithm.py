@@ -202,8 +202,8 @@ class RemoteAlgorithm(NexusObject[TPayload, AlgorithmResult, TConfiguration]):
                             )
                     else:
                         self._logger.info(
-                            "Remote run {request_id} for algorithm {remote_algorithm} completed successfully",
-                            request_id=request_id,
+                            "Remote run {remote_request_id} for algorithm {remote_algorithm} completed successfully",
+                            remote_request_id=request_id,
                             remote_algorithm=self._remote_name,
                         )
             else:
